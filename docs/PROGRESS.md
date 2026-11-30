@@ -2,12 +2,13 @@
 
 ## Now
 - **Current:** Step 9 ✅ done: **all PLAN steps finished**. App on Android (APK) + web (https://duesoon-web-phi.vercel.app)
-- **Next up:** nothing planned. Before the demo: follow `docs/DEMO.md` "Before class" (re-seed!)
+- **Next up:** nothing planned. Demo done; repo cleaned for the professor (D-51)
 
 ## Waiting on
 - Owner review of [Default] decisions in SPEC §2 (D-10, D-13, D-19, D-22, D-35…D-38)
 
 ## Log (newest first)
+- **2026-11-30**: Final cleanup for the professor (D-51): team/demo docs and code guides (`TEAM.md`, `DEMO.md`, `start.html`, `code-guide.html`, `member2-guide.html`, `docs/tools/`) removed from git, kept locally + gitignored; README guide link removed; GitHub Pages turned off.
 - **2026-11-28**: D-50 fix checked by owner on the emulator. Rebuilt + redeployed web (https://duesoon-web-phi.vercel.app: live `main.dart.js` = local build, `/.env` 404) and release APK (48.9 MB) so the demo backups have the fix.
 - **2026-11-28**: **Bug fix (D-50):** tapping Mark as done in detail and going back before the server answered left the task in This Week (detail popped `false`, list not reloaded). Back now waits for the running done/delete request; double back ignored. Reproduced first with a failing test; `app/test/detail_back_test.dart` (4 tests) fails on the old code, passes now. `flutter test` 69/69, analyze 0. Not tried on the emulator yet. README test count 65 → 69; code guide anchors updated + rebuilt. Not committed yet.
 - **2026-11-28**: Rewrote `docs/DEMO.md` for a **solo presenter (Billy)** covering all parts: added a list-tick step, ends with the work split (by feature, end to end) so the professor can ask about each member's part; tests line removed. `docs/TEAM.md`: per-member "Demo:" lines → "Be ready to explain:" (Billy presents solo, others answer questions on their part). Not committed yet.

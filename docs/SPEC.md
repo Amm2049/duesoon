@@ -85,6 +85,7 @@ Push notifications · multiple groups / join codes · adding/editing courses in 
 | D-48 | **App icon + demo setup**: launcher icon hand-made (no package): Android adaptive vector (`res/drawable/ic_launcher_foreground.xml`, Material `event_available` glyph, indigo `#3F51B5` background, monochrome layer for themed icons) + PNG fallbacks and web icons rendered once from the same SVG with headless Chrome. Web title/manifest = "DueSoon". Demo on the **emulator**, release APK on a phone as backup; script in `docs/DEMO.md`. API replies with an unexpected shape → `ApiException` (generic message), not a crash. No slides | [Decided] | Owner choices 2026-11-26 (O-03 keep in-memory login, O-04 emulator + APK, icon hand-made, no slides). |
 | D-49 | **Web build live**: Vercel project `duesoon-web` → https://duesoon-web-phi.vercel.app (`duesoon-web` name was taken). Deployed from `app/build/web/` (linked there; `.vercelignore` there excludes `.env*` (Vercel writes an OIDC token to `.env.local` on link), `.gitignore`, `*.map`). `flutter clean` deletes both → re-run `vercel link --yes --project duesoon-web` and recreate `.vercelignore` before deploying. Same live API; CORS already allowed (§7). Type chip (`TypeChip`) exposes plain text to screen readers: Flutter's `Chip` reported itself as a checkbox (found in the web check) | [Decided] | Step 9, 2026-11-26. Refresh on web logs you out (D-10), accepted. |
 | D-50 | **Back during a running request waits for it**: on the detail screen, back (button, gesture or AppBar) while Mark as done / Delete is still waiting for the server keeps the spinner until the reply, then pops with the result, so the list reloads *after* the change is saved. A second back press is ignored (no double pop) | [Decided] | Bug 2026-11-28: pressing back while the request ran popped with `false` → list not reloaded, task stayed in This Week. Regression tests: `app/test/detail_back_test.dart`. |
+| D-51 | **Team/demo material is local only**: `docs/TEAM.md`, `docs/DEMO.md`, `docs/start.html`, `docs/code-guide.html`, `docs/member2-guide.html` and `docs/tools/` are gitignored (kept on the owner's PC); GitHub Pages turned off. The public repo holds the app, API, tests, README, SPEC/PLAN/PROGRESS, CLAUDE.md and screenshots | [Decided] | Owner 2026-11-30: repo is handed to the professor after the demo; role-split and study material is internal to the team. |
 | D-31 | **UI style: lists grouped by day**. Section headers *Overdue / Today / Tomorrow / This week / Later*, each holding **cards** with a left urgency strip and a type chip (see §6.1) | [Decided] | Best fit for a deadline app: the "when" is visible at a glance. Built-in widgets only. |
 | D-32 | **Theme: Material 3, seed color indigo**, **light + dark mode following the phone** (`ThemeMode.system`). Urgency colors fixed and checked for readability in both modes | [Decided] | Indigo doesn't compete with red/orange/green; dark mode is ~3 lines with `ColorScheme.fromSeed`. |
 
@@ -371,7 +372,7 @@ TOMORROW · THIS WEEK · LATER   ← headers only shown if the group has tasks
 duesoon/
 ├─ CLAUDE.md                 # how to work on this project
 ├─ README.md                 # what it is, screenshots, how to run, API, tests
-├─ docs/  SPEC.md · PLAN.md · PROGRESS.md · DEMO.md (demo script) · screenshots/ (S1–S6 light + dark)
+├─ docs/  SPEC.md · PLAN.md · PROGRESS.md · screenshots/ (S1–S6 light + dark); team/demo docs local only (D-51)
 ├─ api/                      # Express 5 + Prisma 7 (CommonJS JS) → Vercel zero-config
 │  ├─ package.json           # "type":"commonjs"; engines.node "24.x"; scripts: dev (node --watch src/dev.js),
 │  │                         #   test (node --test), postinstall (prisma generate)
@@ -442,6 +443,7 @@ duesoon/
 ---
 
 ## 11. Change log
+- **2026-11-30**: Added D-51 (team/demo docs and code guides local only, GitHub Pages off) before handing the repo to the professor.
 - **2026-11-28**: Added D-50 (detail back waits for a running done/delete request; bug fix + 4 tests).
 - **2026-11-26**: D-26 changed: git + private GitHub repo; deploys stay manual (CLI).
 - **2026-11-26**: Step 9 done: web build live (D-49), §9 web item ticked; `TypeChip` accessibility fix.

@@ -21,3 +21,11 @@ Thumbs.db
 .idea/
 .vscode/
 *.log
+
+# --- Team/demo material: kept locally, not published (SPEC D-51) ---
+docs/TEAM.md
+docs/DEMO.md
+docs/start.html
+docs/member2-guide.html
+docs/code-guide.html
+docs/tools/
